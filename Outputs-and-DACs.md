@@ -63,5 +63,6 @@ zones, test output) is **partially implemented** — see [Roadmap](Roadmap).
 ## Related
 
 - [DAC Support](DAC-Support) — IDN, Showbridge and EtherDream, with ports and status
+- [Laser Zone Tool](Laser-Zone-Tool) — adjust zones from a phone on the same LAN (QR + PIN)
 - [External Control](External-Control) — driving outputs from MIDI, Art-Net or OSC
 - [Troubleshooting](Troubleshooting) — no output, unwanted lines, stale previews

@@ -15,6 +15,7 @@
 - [File Browser](File-Browser)
 - [Effects](Effects)
 - [Outputs and DACs](Outputs-and-DACs)
+- [Laser Zone Tool](Laser-Zone-Tool)
 - [Audio, BPM and DJ-Link](Audio-BPM-and-DJ-Link)
 - [External Control](External-Control)
 - [Art-Net Mapping](Art-Net-Mapping)

@@ -21,6 +21,7 @@ JavaScript (Electron + React) and inspired by the deck-based workflow of Resolum
 | Draw my own laser artwork | [Shape Builder](Shape-Builder) |
 | Understand the effects system | [Effects](Effects) |
 | Get a beam out of my projector | [Outputs and DACs](Outputs-and-DACs) |
+| Adjust zones from my phone | [Laser Zone Tool](Laser-Zone-Tool) |
 | Use MIDI, Art-Net, OSC or hotkeys | [External Control](External-Control) |
 | Fix something that isn't working | [Troubleshooting](Troubleshooting) |
 | Build from source or contribute | [Building from Source](Building-from-Source) · [Contributing](Contributing) |
