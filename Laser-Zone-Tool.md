@@ -17,6 +17,8 @@ The PIN **rotates on every enable** and on **New PIN**. Rotating disconnects cur
 - **From the phone:** safety zones, output area (+ Crop/Scale), zone outlines, horizontal/vertical test lines, flips, dimmer, output name.
 - **Desktop-only:** PPS / timing target, timeline, clips, effects. (The server rejects PPS fields outright.)
 
+The phone lists **only outputs available in the current project** — the DAC channels from the latest scan on the desktop (plus the channels of the open project). Older entries from previous scans/projects never appear; a scan updates the phone as soon as it finishes, even in an unsaved new project. If one output disappears, only that entry is removed.
+
 ## Two phones, one projector
 
 - Each output has a **10-second edit lock**. The first phone to drag owns it; others see *Locked by … — view only*.
