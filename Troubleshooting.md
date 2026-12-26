@@ -16,6 +16,10 @@ Check, in this order:
 - TrueLazer discovers per network interface, so make sure the correct interface is selected when
   you have more than one (Wi-Fi plus Ethernet, VPN adapters, virtual switches).
 - Check that a firewall is not blocking the UDP/TCP ports used by your DAC protocol.
+- For **Showbridge**, discovery broadcasts from local port **8099** to `255.255.255.255:8089`;
+  a multi-channel unit answers once per channel. The app logs the channel-to-firmware-constant
+  map on discovery (`[Showbridge] <ip>: N channel(s) - ch 1 = 0x00, ch 2 = 0x01`). Only the
+  first two channels (`0x00`, `0x01`) carry frame data.
 
 ## The beam draws unwanted lines
 
@@ -43,6 +47,26 @@ changes, so a cache clear is the reliable reset.
   first when profiling.
 - Very high **Live Render** thumbnail counts also cost frame time; switch to *Hover Render* or
   *Still Frame*.
+
+## Showbridge diagnostics
+
+`main/showbridge-communication.cjs` logs the values it actually puts on the wire, which are
+useful when a Showbridge channel is dark or a frame is clipped:
+
+- `[Showbridge] <ip> channel N -> firmware channel constant 0x00 (CH1)` — discovery order and
+  which of the two frame buffers the channel uses. If a second channel stays dark, check this
+  mapping first.
+- `[Showbridge] <ip> channel N: M points/frame, point count word 0x…, header byte 3 = 0x…` —
+  the sender's point count and channel constant. The point count word is a display-only
+  convention: the firmware skips those 4 control bytes and reads points from `frame_buffer + 4`.
+- `[Showbridge] clipping frame from X to 1150 points (2-chunk hardware limit)` — the frame
+  exceeded the usable data capacity of the 3-chunk format (two data chunks + one completion
+  chunk). Reduce point density or split the content.
+- `[Showbridge] send error on <ip>: …` — the UDP socket failed to send a chunk.
+
+The application log is in `%APPDATA%/TrueLazer/logs/main.log` (open with **Help ▸ Open Logs
+Folder**). See [Showbridge Protocol](Showbridge-Protocol) for the wire format and
+[DAC Support](DAC-Support) for protocol status.
 
 ## The Shape Builder export looks sparser than the preview
 
@@ -90,6 +114,11 @@ to avoid. A version can also be skipped.
 
 Windows shows an *Unknown publisher* prompt on every install and update because the installers
 are not code-signed. That is expected.
+
+**Experimental builds and final releases:** a final `0.3.x` release is always offered as newer
+than the matching `0.3.x-experimental` build, so experimental users are prompted to move to the
+final version. `-patch` and `-experimental` versions are offered only if you opted into
+pre-release checks, and always ask for approval before installing.
 
 ## Related
 
