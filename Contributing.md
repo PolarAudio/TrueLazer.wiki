@@ -55,7 +55,10 @@ By submitting a pull request you agree that:
 ## Where help is most useful
 
 - **EtherDream output** — still needs adjustment.
-- **Showbridge artefacts** — the frame-boundary arc is mitigated, not solved.
+- **Showbridge artefacts** — 3-chunk frames work by copying the 4/4 boundary point halves
+  contiguously, but the last-chunk `memcpy` still reads ~6 KB past the reassembly buffer; 5-chunk
+  frames avoid the overrun but have gone silent on some units. Firmware details are in
+  `sdk/ShowBridge_Firmware_Protocol.md`.
 - **New DAC protocols** — see [DAC Support](DAC-Support) for the shape of the work.
 - **OSC mapping UI** — the listener exists, the editor does not.
 - **Performance** — NDI and large decks both have headroom.

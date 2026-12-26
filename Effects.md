@@ -1,8 +1,10 @@
 # Effects
 
-Effects are applied **per clip** or **per layer**. Drag an effect from the Effects tab of the
-bottom panel onto a clip cell or a layer, then select it to edit its parameters. Definitions
-live in `src/utils/effectDefinitions.js`; processing lives in `src/utils/effects.js`.
+Effects are applied **per clip**, **per layer**, or as **Master Effects** (applied after clip and
+layer effects on every active clip and DAC channel). Drag an effect from the Effects tab of the
+bottom panel onto a clip cell, a layer, or the Master Settings tab, then select it to edit its
+parameters. Definitions live in `src/utils/effectDefinitions.js`; processing lives in
+`src/utils/effects.js`.
 
 ## Categories
 
@@ -24,6 +26,15 @@ live in `src/utils/effectDefinitions.js`; processing lives in `src/utils/effects
   it is selected by dropping it on an automation track and ticking its checkboxes.
 - **Chase** uses the same channel order used for Delay, so the two effects agree on which DAC is
   first.
+- **Colour** uses one canonical solid-colour path (HSV sliders for Hue, Saturation and Brightness;
+  hex and legacy RGB values resolve through the same HSV space). Rainbow and Palette modes offer
+  presets and per-palette colour pickers, and override the generator's own point colour only while
+  the effect is active.
+- **TrueGrid** (renamed from MAtrix) is the channel-mode output distribution system for Delay,
+  Chase and animated effects: **Groups / Blocks / Wings** ordering, mirrored wing pairing, saved
+  output-group layouts, and per-slice phase distribution and shaping (**Phase**, **Phase Size**,
+  **Low**, **High**, **Form**). Effect sliders own the GBW values; a saved layout supplies the
+  output order.
 
 ## Blanking
 
@@ -47,6 +58,14 @@ Every parameter can be animated with **speed-sync**:
 - **Source** — FPS, Timeline, BPM or FFT.
 - **Style** — Loop, Bounce or Once.
 - **Direction** — Forward, Backward or Pause.
+- **Envelope Curve** — a per-keyframe curve/easing shape for animatable **range** parameters
+  (both effect and generator parameters), edited in the envelope panel with beat snapping and
+  presets: *Default Linear*, *4 to the Floor*, *FASD*, *Digital / Saw / PWM*, *EasyEase*,
+  *Jaws*, *LFO*, *Noise*, *Saw*. The envelope is applied **after** speed-sync and clamped to the
+  parameter's range; when quantize is enabled, the envelope overrides quantization.
+
+In the Timeline, range parameters are also driven by **automation clips** with keyframe curves on
+effect-linked lanes; static (non-range) settings can be overridden per content clip.
 
 **Linked X/Y axes:** effects with paired axis parameters (Warp Position, Grow Center, Move
 Speed, Translate, Scale) keep both axes in lockstep by default. A chain icon on the second axis

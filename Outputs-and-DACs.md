@@ -13,6 +13,9 @@ Supported protocols and their status are listed on [DAC Support](DAC-Support).
 - Channel order is editable, and **Delay** and **Chase** use that order to decide which DAC
   fires first.
 - **DAC groups** treat several projectors as one logical output.
+- **DAC relocate / remap** — when a DAC's IP changes on the network, the Relocate tool matches
+  saved outputs by type/name/channel rather than IP, supports bulk remapping, flags unresolved
+  outputs, and applies changes only when you press **Apply** before saving.
 
 ## Output Settings
 
@@ -24,6 +27,10 @@ beam out of the audience, off the truss, or away from anything reflective.
 
 **Test Output** draws a known pattern so you can check geometry and orientation without
 loading a clip.
+
+**IDN Locate (experimental):** the *Locate* button sends an IDN-Hello control identify request
+(TLLC unit-parameter + ping compatibility) without laser output. It has no visible effect on
+existing IDN hardware until firmware implements the locate/LED response.
 
 ### Reusing a rig configuration (`.tlo`)
 

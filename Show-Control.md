@@ -80,6 +80,8 @@ affect the on-screen preview only, never the laser output.
 - Per-layer **intensity** slider, **blend mode**, **blackout**, **solo** and assigned DACs.
 - **Layer effects** with their own speed control, so clip effects and layer effects can be
   timed from the global BPM, the global FPS target or a fixed timeline duration.
+- **Master Effects** (Master Settings tab) run after clip and layer effects on every active clip
+  and DAC channel; their on/off toggles and parameters can be dragged to quick-assign controls.
 
 ## Predefined layouts
 

@@ -46,14 +46,16 @@ NDI addon to run; it needs `postinstall` to tolerate its absence.
 
 ## CI
 
-`.github/workflows/build-release.yml` is the only workflow: `windows-2022`, Node 22, triggered by
-a push to `dev` whose `package.json` version changed, then `npm ci` → `npm run build` →
-publish `v<version>` with the `.exe` and `.blockmap`.
+Two Node 22 workflows now cover three platforms (Windows installer, macOS arm64 dmg/zip, Linux
+AppImage):
 
-Consequences for a cross-platform pass: the release path is `.exe`-only, and because the trigger
-compares versions against the previous push, bumping the version is the intended way to force a
-build. `package-lock.json` must be bumped in lockstep, because `npm ci` fails on a lockfile
-whose version disagrees with `package.json`.
+- `build-dev-prerelease.yml` — push to `dev` (or manual dispatch); publishes a prerelease when
+  the version ends in `-experimental` or `-patch`.
+- `build-main-release.yml` — push to `main`; publishes a final release (`prerelease: false`)
+  when the final version changed from the previous commit.
+
+`package-lock.json` must be bumped in lockstep, because `npm ci` fails on a lockfile whose
+version disagrees with `package.json`.
 
 ## The one real code defect: `createWindow()` on macOS
 
@@ -83,7 +85,7 @@ once). macOS is broken.
   IDN use TCP/UDP respectively.
 - `src/preload.js` has no Node built-ins that would need shimming.
 
-## Suggested order for a future cross-platform pass
+## Remaining cross-platform work
 
 1. Make the NDI addon optional at install time, or add mac/linux branches to
    `native/binding.gyp`. Without this, `npm install` fails before the app can start.
@@ -91,6 +93,6 @@ once). macOS is broken.
    from `app.whenReady()`. This fixes the macOS defect and is worth doing on Windows anyway.
 3. Re-tune the `build.files` prebuild exclusions per platform and drop the stale `"preload.js"`
    entry.
-4. Add `mac`/`dmg` and `linux` targets with a platform icon set.
-5. Extend the workflow with a build matrix — the version-change trigger and the `.exe`-only
-   release glob will both need revisiting.
+
+Items 4–5 from the original pass (mac/Linux targets and a CI build matrix) are now in place in
+`package.json` and the two release workflows above.

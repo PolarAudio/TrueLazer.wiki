@@ -53,11 +53,19 @@ Runs `vite build` followed by `electron-builder --publish never`, producing an i
 
 ## Releases
 
-`.github/workflows/build-release.yml` builds on `windows-2022` with Node 22 and publishes a
-GitHub release. It is triggered by a push to `dev` **whose `package.json` version changed** — a
-no-op push is skipped by design, so bumping the version is the intended way to force a build.
-Bump `package-lock.json` in lockstep: the workflow runs `npm ci`, which fails on a lockfile
-whose version disagrees with `package.json`.
+There are two workflows (both Node 22, with a Windows / macOS arm64 / Linux AppImage build
+matrix):
+
+- **`.github/workflows/build-dev-prerelease.yml`** — triggered by a push to `dev` (or manual
+  `workflow_dispatch`). Builds and publishes a prerelease when `package.json`'s version ends in
+  `-experimental` or `-patch`; otherwise the push is skipped.
+- **`.github/workflows/build-main-release.yml`** — triggered by a push to `main`. Skips
+  prerelease versions (`0.3.x-experimental` / `-patch`), and builds/publishes a **final**
+  release (`prerelease: false`) only when the version in `package.json` differs from the
+  previous commit, so merging a version bump into `main` triggers the release build.
+
+Keep `package-lock.json` in lockstep with `package.json`: `npm ci` fails on a lockfile whose
+version disagrees with `package.json`.
 
 ## Project structure
 

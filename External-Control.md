@@ -9,6 +9,8 @@ application settings and can be enabled or disabled independently.
 - Pre-made mappings for common controllers (the 8×5 deck is laid out for hardware such as the
   Akai APC-40 series) and fully custom mappings.
 - Map controls and feedback to almost any parameter.
+- **Multi-MIDI devices:** mappings can target a specific input/output device when several
+  controllers are connected; legacy mappings match the first available device.
 - MIDI input diagnostics are available for debugging a controller that does not respond.
 
 ## Keyboard / hotkeys

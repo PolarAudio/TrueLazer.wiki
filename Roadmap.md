@@ -10,9 +10,10 @@ performance, DAC communication and the effects system get continuous attention.
 - ☑ Project scaffolding and basic file structure
 - ☑ Initial UI components for the clip deck, layers and controls
 - ☒ ILDA file parsing and rendering
-- ☒ Showbridge DAC communication — reverse-engineered and implemented; the trailing
-  line/centre-arc artefact is mitigated by keeping every frame inside one data chunk
-  (`FILL_TARGET = PTS_FULL = 575`)
+- ☒ Showbridge DAC communication — reverse-engineered and implemented; frames slice one
+  contiguous stream at `0x1200` boundaries so chunk-boundary 4/4 point halves are copied into
+  the frame buffer (`PTS_MAX = 1150`, `FILL_TARGET = 575`). The 3-chunk mode causes a 6 KB
+  overrun read on the last chunk; 5-chunk frames avoid it but have gone silent on some units.
 - ☒ EtherDream DAC communication — built on the `@laser-dac/*` packages, needs further
   adjustment
 - ☑ IDN communication protocol rewritten in JavaScript; works well with the LaserVR test
@@ -41,10 +42,14 @@ performance, DAC communication and the effects system get continuous attention.
 - ☑ Layer effects with effect speed control and per-parameter speed-sync animation
 - ☑ Linked X/Y axis controls
 - ☑ Effect presets (save/load parameter sets)
+- ☑ **Envelope Curve** for animatable range parameters (per-keyframe curves/easing, beat-snap
+  editor, presets, applied after speed-sync and clamped to the param range)
+- ☑ **TrueGrid** (formerly MAtrix) output distribution for channel-mode effects:
+  Groups/Blocks/Wings ordering, mirrored wing pairing, saved layouts, per-slice phase shaping
 
 ## Control integration
 
-- ☑ MIDI and hotkey mapping (pre-made and custom)
+- ☑ MIDI and hotkey mapping (pre-made and custom), including **multi-MIDI device targeting**
 - ☑ DMX/Art-Net mapping, including an Art-Net timecode listener on UDP 6454
 - ☒ OSC control — listener and settings exist, no mapping editor UI yet
 
@@ -53,6 +58,8 @@ performance, DAC communication and the effects system get continuous attention.
 - ☑ ILDA standard IDN protocol
 - ☑ Drag-and-drop assignment of DAC channels to clips and layers
 - ☑ Showbridge DAC implementation
+- ☑ DAC relocate / remap workflow (match by type/name/channel, bulk remap, explicit Apply)
+- ☑ IDN Locate (experimental identify request; no visible effect until firmware supports it)
 - ☒ EtherDream DAC implementation finalised
 
 ## Remaining roadmap

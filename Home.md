@@ -48,15 +48,18 @@ configuration can be reused across shows and machines.
   blackout/solo/blend/intensity, master intensity, laser on/off, clip and world previews.
 - **Generative content** — shape generators (dots, lines, circles, text…), clock/countdown/
   timer sources, and NDI sources dragged from the Generator panel onto the grid.
-- **Effects** — transform, wave, warp, noise, grow, threshold, delay, chase, colour palettes,
-  blanking and strobe, applied per clip or per layer. Every parameter can be speed-synced to
-  FPS, BPM, timeline or FFT.
+- **Effects** — transform, wave, warp, noise, grow, threshold, delay, chase, colour modes,
+  blanking and strobe, applied per clip, per layer or as Master Effects. Every range parameter
+  can be speed-synced to FPS, BPM, timeline or FFT and shaped with an **Envelope Curve**;
+  channel-mode effects use **TrueGrid** output distribution (Groups/Blocks/Wings and phase
+  shaping).
 - **DAC communication** — IDN (ILDA Digital Network) written from scratch in JavaScript,
-  Showbridge, and EtherDream. Channels are assigned to clips and layers by drag and drop.
-- **Control integration** — MIDI, hotkeys, Art-Net/DMX, OSC listener, Art-Net timecode and
-  Pioneer PRO DJ LINK / Denon StageLinq.
-- **Editors** — Timeline Editor with automation lanes, Shape Builder with beam-accurate
-  ILDA export.
+  Showbridge, and EtherDream. Channels are assigned to clips and layers by drag and drop, with
+  a DAC relocate/remap workflow and an experimental IDN Locate request.
+- **Control integration** — multi-device MIDI, hotkeys, Art-Net/DMX, OSC listener, Art-Net
+  timecode and Pioneer PRO DJ LINK / Denon StageLinq.
+- **Editors** — Timeline Editor with effect/generator automation clips and envelope curves,
+  Shape Builder with beam-accurate ILDA export.
 
 ## Development status
 
@@ -68,7 +71,9 @@ Progress legend: `☐` not yet done · `☒` partially done · `☑` finished. T
 
 ## Hardware notes
 
-- **Windows x64 is the only supported target.** See [Platform Compatibility](Platform-Compatibility).
+- **Windows is the primary target; macOS and Linux builds are produced by CI.** The NDI native
+  addon is the main cross-platform caveat. See [Platform Compatibility](Platform-Compatibility)
+  and [Building from Source](Building-from-Source).
 - NDI support has a significant performance cost in these early builds; a fast workstation is
   recommended.
 - To drive third-party hardware that only speaks IDN, the community tool
